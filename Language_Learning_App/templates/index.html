@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container animate-fade">
+        <header>
+            <h1>🗣️ Hola Spanish!</h1>
+            <p>Master Spanish step-by-step with interactive modules.</p>
+        </header>
+
+        <main class="grid-categories">
+            <!-- Vocabulary Module -->
+            <div class="card card-hover" onclick="window.location.href='/lessons/vocabulary'">
+                <div class="card-icon">📚</div>
+                <h2>Vocabulary</h2>
+                <p>Learn essential words, animals, and everyday objects in Spanish.</p>
+                <span class="badge">5 Lessons</span>
+            </div>
+
+            <!-- Grammar Module -->
+            <div class="card card-hover" onclick="window.location.href='/lessons/grammar'">
+                <div class="card-icon">✍️</div>
+                <h2>Grammar & Phrases</h2>
+                <p>Understand key sentences, daily greetings, and structure rules.</p>
+                <span class="badge">5 Lessons</span>
+            </div>
+
+            <!-- Quiz Practice Test Module -->
+            <div class="card card-hover full-width" onclick="window.location.href='/quiz'">
+                <div class="card-icon">🎯</div>
+                <h2>Interactive Quiz Test</h2>
+                <p>Challenge yourself and verify your speech & translation knowledge.</p>
+                <span class="badge color-quiz">Practice Exam</span>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

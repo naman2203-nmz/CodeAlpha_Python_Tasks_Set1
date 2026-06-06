@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category }} Lessons</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="navigation-bar">
+            <button class="btn-secondary" onclick="window.location.href='/'">⬅️ Home Dashboard</button>
+            <h2>Module: {{ category }}</h2>
+        </div>
+
+        <!-- Flashcard Wrapper with interactive flip feature -->
+        <div class="flashcard-container">
+            {% for card in cards %}
+            <div class="flashcard-box">
+                <div class="flashcard animate-fade" onclick="this.classList.toggle('flipped')">
+                    <!-- Front side (Spanish) -->
+                    <div class="front">
+                        <span class="card-lang">SPANISH</span>
+                        <h3>{{ card.word }}</h3>
+                        <p class="pronounce-hint">🗣️ {{ card.pronunciation }}</p>
+                        <button class="audio-btn" onclick="event.stopPropagation(); speakText('{{ card.word }}')">🔊 Listen</button>
+                        <small class="flip-info">Tap to view translation</small>
+                    </div>
+                    <!-- Back side (English Translation) -->
+                    <div class="back">
+                        <span class="card-lang">ENGLISH</span>
+                        <h3>{{ card.translation }}</h3>
+                        <small class="flip-info">Tap to flip back</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script>
+        // Use browser Speech Synthesis for realistic Spanish audio pronunciation
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                var speech = new SpeechSynthesisUtterance(text);
+                speech.lang = 'es-ES'; // Set language environment to Spanish
+                speech.rate = 0.8;    // Slightly slower clear pace
+                window.speechSynthesis.speak(speech);
+            } else {
+                alert("Sorry, your current web browser does not support audio speech pronunciation.");
+            }
+        }
+    </script>
+</body>
+</html>

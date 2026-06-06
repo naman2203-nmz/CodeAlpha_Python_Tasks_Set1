@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Quiz Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container score-panel-layout">
+        <div class="navigation-bar">
+            <button class="btn-secondary" onclick="window.location.href='/'">⬅️ Quit Test</button>
+            <h2>📝 Knowledge Assessment</h2>
+        </div>
+
+        <div id="quiz-wrapper">
+            {% for q in quiz_questions %}
+            <div class="quiz-item-card animate-fade" id="q-box-{{ q.id }}">
+                <h3>Question {{ loop.index }}: {{ q.question }}</h3>
+                <div class="options-container">
+                    {% for option in q.options %}
+                    <button class="option-btn" onclick="verifyOption(this, '{{ option }}', '{{ q.correct }}', '{{ q.id }}')">
+                        {{ option }}
+                    </button>
+                    {% endfor %}
+                </div>
+                <div class="feedback-msg" id="feedback-{{ q.id }}"></div>
+            </div>
+            {% endfor %}
+            
+            <div class="final-score-board card" style="display: none;" id="score-board">
+                <h2>🎉 Test Completed!</h2>
+                <p>Excellent effort! You scored <strong id="user-points">0</strong> out of {{ quiz_questions|length }} marks.</p>
+                <button class="btn" onclick="window.location.reload();">🔄 Retake Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let solvedCount = 0;
+        let accuratePoints = 0;
+        const totalItems = parseInt("{{ quiz_questions|length }}");
+
+        function verifyOption(btnElement, chosenVal, correctVal, questionId) {
+            const blockContainer = document.getElementById(`q-box-${questionId}`);
+            const allOptionButtons = blockContainer.querySelectorAll('.option-btn');
+            const alertLabel = document.getElementById(`feedback-${questionId}`);
+
+            // Freeze option alterations after choice selection
+            allOptionButtons.forEach(b => b.disabled = true);
+
+            if (chosenVal === correctVal) {
+                btnElement.classList.add('correct-choice');
+                alertLabel.innerHTML = "✅ Splendid! That is correct.";
+                alertLabel.style.color = "#4ade80";
+                accuratePoints++;
+            } else {
+                btnElement.classList.add('incorrect-choice');
+                alertLabel.innerHTML = `❌ Incorrect. The right answer was: <strong>${correctVal}</strong>`;
+                alertLabel.style.color = "#f87171";
+            }
+
+            solvedCount++;
+            if (solvedCount === totalItems) {
+                setTimeout(() => {
+                    document.getElementById('user-points').innerText = accuratePoints;
+                    document.getElementById('score-board').style.display = 'block';
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                }, 800);
+            }
+        }
+    </script>
+</body>
+</html>
